@@ -7,17 +7,24 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// 👇 Tambahkan enum untuk role agar lebih type-safe
+enum Role {
+  USER
+  ADMIN
+}
+
 model User {
   id            String   @id @default(cuid())
   name          String?
   email         String   @unique
   password      String
-  role          String   @default("USER")
+  role          Role     @default(USER) // 👈 Gunakan enum
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
   accounts Account[]
   sessions Session[]
+  products Product[] // 👈 Tambah relasi ke Product (optional)
 }
 
 model Account {
@@ -26,12 +33,12 @@ model Account {
   type              String
   provider          String
   providerAccountId String
-  refresh_token     String?
-  access_token      String?
+  refresh_token     String? @db.Text // 👈 Tambah @db.Text untuk token panjang
+  access_token      String? @db.Text
   expires_at        Int?
   token_type        String?
   scope             String?
-  id_token          String?
+  id_token          String? @db.Text
   session_state     String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -46,4 +53,24 @@ model Session {
   expires      DateTime
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  price     Int
+  stock     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt // 👈 Tambah updatedAt
+  
+  // 👇 Opsional: tambah relasi ke user jika produk dimiliki user
+  userId    String?
+  user      User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  // 👇 Opsional: tambah field lain jika perlu
+  description String?
+  image       String?
+  category    String?
+  
+  @@index([name]) // 👈 Index untuk pencarian
 }

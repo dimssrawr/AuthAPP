@@ -274,17 +274,6 @@ export default function LoginPage() {
           color: '#666',
           borderLeft: '4px solid #667eea'
         }}>
-          <div style={{ fontWeight: '600', marginBottom: '4px', color: '#333' }}>
-            Akun Demo:
-          </div>
-          <div><strong>Admin:</strong> admindims@gmail.com / admin123</div>
-          <div style={{ fontSize: '11px', color: '#888', marginBottom: '5px' }}>
-            → Redirect ke /admin/dashboard (Edit produk)
-          </div>
-          <div><strong>User:</strong> user@gmail.com / user123</div>
-          <div style={{ fontSize: '11px', color: '#888', marginBottom: '5px' }}>
-            → Redirect ke /user/dashboard (Belanja)
-          </div>
         </div>
       </div>
     </div>

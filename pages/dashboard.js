@@ -616,7 +616,7 @@ export default function Dashboard() {
                   color: '#666'
                 }}
               >
-                ×
+                 ×
               </button>
             </div>
             
